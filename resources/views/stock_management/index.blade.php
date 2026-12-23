@@ -61,6 +61,7 @@
                         <th>{{trans('file.Brand')}}</th>
                         <th>Grade</th>
                         <th>Size</th>
+                        <th>Pcs/Box</th>
                         <th>Qty (sqft)</th>
                         <th>Price</th>
                         <th>{{trans('file.Cost')}}</th>
@@ -78,6 +79,7 @@
                             <td class="product-link">{{ $product->brand->title ?? '' }}</td>
                             <td class="product-link">{{ $product->grade->name ?? '' }}</td>
                             <td class="product-link">{{ $product->size->size ?? ''}}</td>
+                            <td class="product-link">{{ $product->per_box ?? '' }}</td>
                             <td class="product-link">{{ $product->qty ?? ''}}</td>
                             <td class="product-link">{{ $product->price ?? ''}}</td>
                             <td class="product-link">{{ $product->cost ??''}}</td>
