@@ -1,0 +1,66 @@
+services:
+  app:
+    build: .
+    container_name: pos_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
+    environment:
+      # Override .env values for the Docker network
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: bhkbbmtaru_db
+      DB_USERNAME: pos_user
+      DB_PASSWORD: pos_password
+      APP_URL: http://localhost:8080
+      # Run Apache as the host user so storage/ and bootstrap/cache stay writable
+      APACHE_RUN_USER: "#${UID:-1000}"
+      APACHE_RUN_GROUP: "#${GID:-1000}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    container_name: pos_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_DATABASE: bhkbbmtaru_db
+      MARIADB_USER: pos_user
+      MARIADB_PASSWORD: pos_password
+    command: ["--max_allowed_packet=256M", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "3308:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./bhkbbmtaru_db.sql:/docker-entrypoint-initdb.d/01-bhkbbmtaru_db.sql:ro
+      - ./docker/mysql-init/02-super-admin.sql:/docker-entrypoint-initdb.d/02-super-admin.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: pos_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      # Auto-login (no login screen) as root
+      PMA_USER: root
+      PMA_PASSWORD: root_password
+      UPLOAD_LIMIT: 256M
+    depends_on:
+      - db
+
+volumes:
+  db_data:

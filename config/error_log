@@ -1,0 +1,36 @@
+[10-Oct-2026 22:19:37 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/app.php on line 16
+[10-Oct-2026 22:19:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/database.php on line 18
+[10-Oct-2026 22:19:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/mail.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/mail.php on line 19
+[10-Oct-2026 22:19:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/services.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/services.php on line 18
+[10-Oct-2026 22:19:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/cache.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/cache.php on line 21
+[10-Oct-2026 22:19:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/session.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/session.php on line 21
+[28-Oct-2026 10:09:12 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/database.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/database.php on line 18
+[28-Oct-2026 10:09:13 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/app.php on line 16
+[08-Dec-2026 22:08:19 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bhkbbmtaru/public_html/config/cache.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/bhkbbmtaru/public_html/config/cache.php on line 21
